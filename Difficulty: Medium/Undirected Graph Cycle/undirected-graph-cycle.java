@@ -5,23 +5,23 @@ class Solution {
         boolean visited[] = new boolean[n];
         for(int i = 0; i < n; i++){
             if(!visited[i]){
-                if(dfsUtil(i , visited , adj , -1)){
+                if(dfs(i , visited  , adj , -1)){
                     return true;
                 }
             }
         }
         return false;
     }
-    boolean dfsUtil(int curr ,  boolean visited[] , 
+    boolean dfs(int curr , boolean visited[]  , 
     ArrayList<ArrayList<Integer>> adj , int parent){
         visited[curr] = true;
         for(int e : adj.get(curr)){
             if(!visited[e]){
-                if(dfsUtil(e , visited , adj , curr)){
-                    return true;
-                }
+               if(dfs(e , visited , adj , curr)){
+                   return true;
+               }
             }
-            else if( e != parent){
+            else if(e != parent){
                 return true;
             }
         }
