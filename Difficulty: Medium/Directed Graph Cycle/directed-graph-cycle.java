@@ -3,31 +3,31 @@ class Solution {
         // code here
         int n = adj.size();
         boolean visited[] = new boolean[n];
-        boolean stack[] = new boolean[n];
+        boolean pathvisited[] = new boolean[n];
         for(int i = 0; i < n; i++){
             if(!visited[i]){
-                if(dfsUtil(i , visited , adj , stack)){
+                if(dfs(i , visited , pathvisited , adj )){
                     return true;
                 }
             }
         }
         return false;
     }
-    boolean dfsUtil(int curr , boolean visited[] ,
-    ArrayList<ArrayList<Integer>> adj ,  boolean stack[]){
+    boolean dfs(int curr , boolean visited[] , boolean pathvisited[] , 
+    ArrayList<ArrayList<Integer>> adj){
         visited[curr] = true;
-        stack[curr] = true;
+        pathvisited[curr] = true;
         for(int e : adj.get(curr)){
-            if(stack[e]){
+            if(pathvisited[e]){
                 return true;
             }
             if(!visited[e]){
-               if( dfsUtil(e , visited , adj , stack)){
-                   return true;
-               }
+                if(dfs(e , visited , pathvisited , adj)){
+                    return true;
+                }
             }
         }
-        stack[curr] =  false;
+        pathvisited[curr] = false;
         return false;
     }
 }
