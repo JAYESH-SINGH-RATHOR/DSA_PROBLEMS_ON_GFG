@@ -2,49 +2,50 @@ class Solution {
     public int countSCC(ArrayList<ArrayList<Integer>> adj) {
         // code here
         int n = adj.size();
-        int count = 0;
-        ArrayList<ArrayList<Integer>> transpose = new ArrayList<>();
-        Stack<Integer> st = new Stack<>();
+        int count = 0; 
         boolean visited[] = new boolean[n];
+        Stack<Integer> st = new Stack<>();
+        for(int i = 0; i < n; i++){
+            if(!visited[i]){
+                dfsOne(i , visited , st , adj);
+            }
+        }
+        ArrayList<ArrayList<Integer>> transpose = new ArrayList<>();
         for(int i = 0; i < n; i++){
             transpose.add(new ArrayList<>());
         }
         for(int i = 0; i < n; i++){
-            if(!visited[i]){
-                dfs1(i , visited , adj , st);
-            }
+           for(int e : adj.get(i)){
+               transpose.get(e).add(i);
+           }
         }
-        for(int i = 0; i < n; i++){
-            for(int e : adj.get(i)){
-                transpose.get(e).add(i);
-            }
-        }
+        
         visited = new boolean[n];
         while(!st.isEmpty()){
             int curr = st.pop();
             if(!visited[curr]){
-                dfs2(curr , visited , transpose);
+                dfsTwo(curr , visited , transpose);
                 count++;
             }
         }
         return count;
     }
-    void dfs1(int curr , boolean visited[] , ArrayList<ArrayList<Integer>>
-    adj , Stack<Integer> st){
+    void dfsOne(int curr , boolean visited[] , Stack<Integer> st ,
+    ArrayList<ArrayList<Integer>> adj){
         visited[curr] = true;
         for(int e : adj.get(curr)){
             if(!visited[e]){
-                dfs1(e , visited , adj , st);
+                dfsOne(e , visited , st , adj);
             }
         }
         st.push(curr);
     }
-    void dfs2(int curr , boolean visited[] , ArrayList<ArrayList<Integer>>
-    transpose){
+    void dfsTwo(int curr , boolean visited[] 
+    , ArrayList<ArrayList<Integer>> transpose){
         visited[curr] = true;
         for(int e : transpose.get(curr)){
             if(!visited[e]){
-                dfs2(e , visited , transpose);
+                dfsTwo(e , visited , transpose);
             }
         }
     }
