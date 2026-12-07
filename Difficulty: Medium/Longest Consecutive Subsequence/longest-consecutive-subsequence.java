@@ -8,7 +8,7 @@ class Solution {
             if(arr[i] == arr[i - 1]){
                 continue;
             }
-            if(arr[i] - arr[i - 1] == 1){
+            else if(arr[i] - arr[i - 1] == 1){
                 count++;
             }else{
                 count = 1;
