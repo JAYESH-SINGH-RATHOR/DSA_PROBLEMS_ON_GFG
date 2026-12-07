@@ -1,36 +1,26 @@
 class Solution {
-    public int spanningTree(int V, int[][] edges) {
+    public int primMST(ArrayList<ArrayList<ArrayList<Integer>>> adj) {
         // code here
-        boolean visited[] = new boolean[V];
-        PriorityQueue<int[]> pq = 
-        new PriorityQueue<>((a , b) -> a[1] - b[1]);
-        ArrayList<ArrayList<int[]>> adj = new ArrayList<>();
+        int n = adj.size();
+        boolean visited[] = new boolean[n];
+        PriorityQueue<int[]> pq = new PriorityQueue<>
+        ((a , b) -> a[1] - b[1]);
+        pq.add(new int[]{0 , 0});
         int sum = 0;
-        for(int i = 0; i < V; i++){
-            adj.add(new ArrayList<>());
-        }
-        for(int e[] : edges){
-            int u = e[0];
-            int v = e[1];
-            int wt = e[2];
-            adj.get(u).add(new int[]{v , wt});
-            adj.get(v).add(new int[]{u , wt});
-        }
-        pq.add(new int[]{ 0 , 0});
         while(!pq.isEmpty()){
             int curr[] = pq.remove();
-            int currnode = curr[0];
-            int wtt = curr[1];
-            if(visited[currnode]){
+            int c = curr[0];
+            int wt = curr[1];
+            if(visited[c]){
                 continue;
             }
-            visited[currnode] = true;
-            sum += wtt;
-            for(int e[] : adj.get(currnode)){
-                int next = e[0];
-                int wttt = e[1];
+            visited[c] = true;
+            sum += wt;
+            for(ArrayList<Integer> e : adj.get(c)){
+                int next = e.get(0);
+                int nextwt = e.get(1);
                 if(!visited[next]){
-                    pq.add(new int[]{next , wttt});
+                    pq.add(new int[]{next , nextwt});
                 }
             }
         }
