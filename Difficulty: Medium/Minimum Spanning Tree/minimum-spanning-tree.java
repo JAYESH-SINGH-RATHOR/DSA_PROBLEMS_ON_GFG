@@ -1,12 +1,14 @@
 class Solution {
     public int primMST(ArrayList<ArrayList<ArrayList<Integer>>> adj) {
         // code here
+        int sum = 0;
         int n = adj.size();
         boolean visited[] = new boolean[n];
         PriorityQueue<int[]> pq = new PriorityQueue<>
         ((a , b) -> a[1] - b[1]);
+        int dist[] = new int[n + 1];
+        Arrays.fill(dist , Integer.MAX_VALUE);
         pq.add(new int[]{0 , 0});
-        int sum = 0;
         while(!pq.isEmpty()){
             int curr[] = pq.remove();
             int c = curr[0];
